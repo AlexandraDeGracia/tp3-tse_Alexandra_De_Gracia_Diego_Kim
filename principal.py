@@ -1,22 +1,26 @@
 # Elaborado por: Alexandra De Gracia y Diego Kim
 # Fecha de creación: 24/11/2026
-# Última modificación: 24/11/2026
-# Versión: 1.2
+# Última modificación: 05/12/2026
+# Versión: 1.3
 
-import tkinter as tk 
+import tkinter as tk
 from archivos import cargarPersonas
 from registroUsuario import VentanaRegistro
+from ventanaPrincipal import VentanaPrincipal
+
 
 def abrirVentanaPrincipal(pListaPersonas):
     """
     Funcionalidad:
-    Abre la ventana principal. 
+    Abre la ventana principal.
     Entrada:
     - pListaPersonas(list): Lista de objetos Persona cargados.
     Salida:
     - Ninguna
     """
-    print("Acceso concedido total de personas:", len(pListaPersonas))
+    raizPrincipal = tk.Tk()
+    VentanaPrincipal(raizPrincipal, pListaPersonas)
+    raizPrincipal.mainloop()
 
 
 # Programa Principal
