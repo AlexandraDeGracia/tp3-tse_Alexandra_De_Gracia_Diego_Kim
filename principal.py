@@ -1,7 +1,7 @@
 # Elaborado por: Alexandra De Gracia y Diego Kim
 # Fecha de creación: 24/11/2026
 # Última modificación: 05/12/2026
-# Versión: 1.3
+# Version: 3.14.7
 
 import tkinter as tk
 from archivos import cargarPersonas

@@ -1,7 +1,7 @@
 # Elaborado por: Alexandra De Gracia y Diego Kim
 # Fecha de creacion: 05/12/2026
 # Ultima modificacion: 05/12/2026
-# Version: 1.6
+# Version: 3.14.7
 
 import re
 import tkinter as tk
