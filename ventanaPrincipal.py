@@ -5,16 +5,17 @@
 
 import tkinter as tk
 from ventanaReportes import VentanaReportes
+from ventanaRegistroNacimiento import VentanaRegistroNacimiento
 
-TITULO_VENTANA = "Tribunal Supremo de Elecciones"
-FUENTE_TITULO = ("Arial", 18)
-FUENTE_SUBTITULO = ("Arial", 9)
-ANCHO_BOTON = 30
-ALTO_BOTON = 2
-MARGEN_HORIZONTAL = 30
-MARGEN_VERTICAL = 6
-MARGEN_INFERIOR = 14
-MARGEN_TITULO = (20, 0)
+tituloVentana = "Tribunal Supremo de Elecciones"
+fuenteTitulo = ("Arial", 18)
+fuenteSubtitulo = ("Arial", 9)
+anchoBoton = 30
+altoBoton = 2
+margenHorizontal = 30
+margenVertical = 6
+margenInferior = 14
+margenTitulo = (20, 0)
 
 
 class VentanaPrincipal:
@@ -44,9 +45,9 @@ class VentanaPrincipal:
         """
         self.raiz = pRaiz
         self.listaPersonas = pListaPersonas
-        self.raiz.title(TITULO_VENTANA)
+        self.raiz.title(tituloVentana)
         self.raiz.resizable(False, False)
-        self.raiz.config(pady=MARGEN_INFERIOR)
+        self.raiz.config(pady=margenInferior)
         self.crearTitulo()
         self.crearBotones()
 
@@ -59,11 +60,11 @@ class VentanaPrincipal:
         Salida:
         - Ninguna
         """
-        titulo = tk.Label(self.raiz, text=TITULO_VENTANA, font=FUENTE_TITULO)
-        titulo.pack(padx=MARGEN_HORIZONTAL, pady=MARGEN_TITULO)
+        titulo = tk.Label(self.raiz, text=tituloVentana, font=fuenteTitulo)
+        titulo.pack(padx=margenHorizontal, pady=margenTitulo)
 
-        self.etiquetaTotal = tk.Label(self.raiz, font=FUENTE_SUBTITULO)
-        self.etiquetaTotal.pack(anchor="e", padx=MARGEN_HORIZONTAL)
+        self.etiquetaTotal = tk.Label(self.raiz, font=fuenteSubtitulo)
+        self.etiquetaTotal.pack(anchor="e", padx=margenHorizontal)
         self.actualizarTotal()
 
     def crearBotones(self):
@@ -83,9 +84,9 @@ class VentanaPrincipal:
             ("Salir", self.salir),
         ]
         for texto, comando in botones:
-            boton = tk.Button(self.raiz, text=texto, width=ANCHO_BOTON,
-                              height=ALTO_BOTON, command=comando)
-            boton.pack(padx=MARGEN_HORIZONTAL, pady=MARGEN_VERTICAL)
+            boton = tk.Button(self.raiz, text=texto, width=anchoBoton,
+                              height=altoBoton, command=comando)
+            boton.pack(padx=margenHorizontal, pady=margenVertical)
 
     def actualizarTotal(self):
         """
@@ -102,13 +103,14 @@ class VentanaPrincipal:
     def abrirRegistroNacimiento(self):
         """
         Funcionalidad:
-        Abre la ventana de registro de nacimiento (pendiente).
+        Abre la ventana de registro de nacimiento y oculta la principal.
         Entrada:
         - Ninguna
         Salida:
         - Ninguna
         """
-        # TODO: implementar ventana de registro de nacimiento
+        VentanaRegistroNacimiento(self.raiz, self.listaPersonas,
+                                  self.actualizarTotal)
 
     def abrirArbolGenealogico(self):
         """

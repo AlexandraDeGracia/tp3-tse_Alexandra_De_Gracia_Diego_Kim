@@ -5,15 +5,15 @@
 
 import tkinter as tk
 
-TITULO_VENTANA = "Reportes"
-TEXTO_REGRESAR = "Regresar"
-FUENTE_TITULO = ("Arial", 16)
-ANCHO_BOTON = 38
-ALTO_BOTON = 2
-MARGEN_HORIZONTAL = 30
-MARGEN_VERTICAL = 6
-MARGEN_INFERIOR = 14
-MARGEN_TITULO = (20, 10)
+tituloVentana = "Reportes"
+textoRegresar = "Regresar"
+fuenteTitulo = ("Arial", 16)
+anchoBoton = 38
+altoBoton = 2
+margenHorizontal = 30
+margenVertical = 6
+margenInferior = 14
+margenTitulo = (20, 10)
 
 
 class VentanaReportes:
@@ -48,7 +48,7 @@ class VentanaReportes:
         self.raizPrincipal.withdraw()
         self.crearTitulo()
         self.crearBotonesReportes()
-        self.crearBoton(TEXTO_REGRESAR, self.regresar)
+        self.crearBoton(textoRegresar, self.regresar)
 
     def configurarVentana(self):
         """
@@ -59,9 +59,9 @@ class VentanaReportes:
         Salida:
         - Ninguna
         """
-        self.ventana.title(TITULO_VENTANA)
+        self.ventana.title(tituloVentana)
         self.ventana.resizable(False, False)
-        self.ventana.config(pady=MARGEN_INFERIOR)
+        self.ventana.config(pady=margenInferior)
         self.ventana.protocol("WM_DELETE_WINDOW", self.regresar)
 
     def crearTitulo(self):
@@ -73,9 +73,9 @@ class VentanaReportes:
         Salida:
         - Ninguna
         """
-        titulo = tk.Label(self.ventana, text=TITULO_VENTANA,
-                          font=FUENTE_TITULO)
-        titulo.pack(padx=MARGEN_HORIZONTAL, pady=MARGEN_TITULO)
+        titulo = tk.Label(self.ventana, text=tituloVentana,
+                          font=fuenteTitulo)
+        titulo.pack(padx=margenHorizontal, pady=margenTitulo)
 
     def crearBoton(self, pTexto, pComando):
         """
@@ -87,9 +87,9 @@ class VentanaReportes:
         Salida:
         - Ninguna
         """
-        boton = tk.Button(self.ventana, text=pTexto, width=ANCHO_BOTON,
-                          height=ALTO_BOTON, command=pComando)
-        boton.pack(padx=MARGEN_HORIZONTAL, pady=MARGEN_VERTICAL)
+        boton = tk.Button(self.ventana, text=pTexto, width=anchoBoton,
+                          height=altoBoton, command=pComando)
+        boton.pack(padx=margenHorizontal, pady=margenVertical)
 
     def crearBotonesReportes(self):
         """
