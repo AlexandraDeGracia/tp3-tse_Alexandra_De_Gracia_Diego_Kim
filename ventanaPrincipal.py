@@ -7,6 +7,7 @@ import tkinter as tk
 from ventanaReportes import VentanaReportes
 from ventanaRegistroNacimiento import VentanaRegistroNacimiento
 from ventanaArbol import VentanaArbol
+from ventanaCertificado import VentanaCertificado
 
 tituloVentana = "Tribunal Supremo de Elecciones"
 fuenteTitulo = ("Arial", 18)
@@ -133,7 +134,7 @@ class VentanaPrincipal:
         Salida:
         - Ninguna
         """
-        # TODO: implementar ventana del certificado de nacimiento
+        VentanaCertificado(self.raiz, self.listaPersonas)
 
     def abrirReportes(self):
         """
