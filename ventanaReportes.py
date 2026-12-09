@@ -317,10 +317,44 @@ class VentanaReporteAnio:
                               persona.obtenerMadre(),
                               persona.obtenerPadre()])
         filas.sort(key=lambda fila: fila[2].split("/")[2])
-        escribirHtml("reporte_anio.html",
-                     "Personas nacidas a partir de " + anioTexto,
-                     ["Cedula", "Nombre", "Fecha", "Sexo",
-                      "Madre", "Padre"], filas)
+
+        lineas = []
+        lineas.append("<!DOCTYPE html>")
+        lineas.append("<html lang='es'>")
+        lineas.append("<head>")
+        lineas.append("<meta charset='utf-8'>")
+        lineas.append("<title>Personas nacidas a partir de "
+                      + anioTexto + "</title>")
+        lineas.append("<style>")
+        lineas.append("table { border-collapse: collapse; }")
+        lineas.append("td, th { border: 1px solid black; padding: 6px; }")
+        lineas.append("</style>")
+        lineas.append("</head>")
+        lineas.append("<body>")
+        lineas.append("<h1>Personas nacidas a partir de "
+                      + anioTexto + "</h1>")
+        anioActual = ""
+        for fila in filas:
+            anioFila = fila[2].split("/")[2]
+            if anioFila != anioActual:
+                if anioActual != "":
+                    lineas.append("</table>")
+                lineas.append("<h2>" + anioFila + "</h2>")
+                lineas.append("<table>")
+                lineas.append("<tr><th>Cedula</th><th>Nombre</th>"
+                              "<th>Fecha</th><th>Sexo</th>"
+                              "<th>Madre</th><th>Padre</th></tr>")
+                anioActual = anioFila
+            lineas.append("<tr>")
+            for celda in fila:
+                lineas.append("<td>" + str(celda) + "</td>")
+            lineas.append("</tr>")
+        if anioActual != "":
+            lineas.append("</table>")
+        lineas.append("</body>")
+        lineas.append("</html>")
+        with open("reporte_anio.html", "w", encoding="utf-8") as archivo:
+            archivo.write("\n".join(lineas))
         messagebox.showinfo(
             "Archivo creado",
             "Se genero reporte_anio.html con exito.",
@@ -362,7 +396,7 @@ class VentanaReporteHospital:
         self.ventana = tk.Toplevel(pPadre)
         self.ventana.title("Personas del mismo hospital")
         self.ventana.protocol("WM_DELETE_WINDOW", self.regresar)
-        tk.Label(self.ventana, text="Hospitales (tomos):",
+        tk.Label(self.ventana, text="Hospitales:",
                  font=fuenteTitulo).pack(pady=10)
         self.comboTomo = ttk.Combobox(self.ventana, state="readonly")
         self.comboTomo.pack(pady=5)
