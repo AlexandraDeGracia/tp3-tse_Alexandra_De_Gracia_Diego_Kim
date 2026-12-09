@@ -61,13 +61,14 @@ def escribirHtml(pRuta, pTitulo, pEncabezados, pFilas):
 def textoProvincia(pProvincia):
     """
     Funcionalidad:
-    Quita las tildes a la provincia para comparar.
+    Quita las tildes a un texto para poder comparar.
     Entrada:
-    - pProvincia(str): Provincia seleccionada.
+    - pProvincia(str): Texto a limpiar.
     Salida:
-    - (str): Provincia sin tildes.
+    - (str): Texto sin tildes.
     """
-    return pProvincia.replace("ó", "o").replace("é", "e")
+    return (pProvincia.replace("á", "a").replace("é", "e")
+            .replace("í", "i").replace("ó", "o").replace("ú", "u"))
 
 
 class VentanaReportes:
@@ -223,7 +224,7 @@ class VentanaReporteProvincia:
         mujeres = []
         hombres = []
         for persona in self.listaPersonas:
-            if textoProvincia(provincia) in persona.obtenerUbicacion():
+            if textoProvincia(provincia) in textoProvincia(persona.obtenerUbicacion()):
                 fila = [persona.obtenerCedula(),
                         persona.obtenerNombreCompleto(),
                         persona.obtenerFechaNacimiento(),
