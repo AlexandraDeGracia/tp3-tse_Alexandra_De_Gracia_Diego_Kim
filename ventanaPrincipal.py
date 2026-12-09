@@ -6,6 +6,7 @@
 import tkinter as tk
 from ventanaReportes import VentanaReportes
 from ventanaRegistroNacimiento import VentanaRegistroNacimiento
+from ventanaArbol import VentanaArbol
 
 tituloVentana = "Tribunal Supremo de Elecciones"
 fuenteTitulo = ("Arial", 18)
@@ -121,7 +122,7 @@ class VentanaPrincipal:
         Salida:
         - Ninguna
         """
-        # TODO: implementar ventana del arbol genealogico
+        VentanaArbol(self.raiz, self.listaPersonas)
 
     def abrirCertificado(self):
         """
