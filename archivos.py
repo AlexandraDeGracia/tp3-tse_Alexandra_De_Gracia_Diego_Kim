@@ -1,7 +1,7 @@
 # Elaborado por: Alexandra De Gracia y Diego Kim
 # Fecha de creacion: 24/11/2026
 # Ultima modificacion: 24/11/2026
-# Version: 1.4
+# Version: 3.14.7
 
 import pickle
 from clases import Persona
